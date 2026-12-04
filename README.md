@@ -1,41 +1,20 @@
-# Mugahed Al-Maari Portfolio
+# MUVFX 3D portfolio
 
-React + Vite + TypeScript portfolio with a live **My Work / أعمالي** section powered by Google Drive.
+React + Three.js (React Three Fiber) portfolio for muvfx.com. English / Arabic, content from MyPortfolio.
 
-## Live Drive structure
+## Run it (PowerShell, inside this folder)
 
-```text
-My Portfolio
-├── Branding
-├── Motion Graphic
-├── Social Media
-├── 3D
-└── Other Work
-```
+    npm install
+    npm run dev
 
-Each folder inside a category is treated as one project. See `GOOGLE-DRIVE-SETUP.md` for deployment and Drive permissions.
+Then open http://localhost:5173
 
-## Local development
+## Build for upload
 
-```bash
-npm install
-npm run dev
-```
+    npm run build
 
-The frontend can run locally, but the Drive-backed `/api/*` routes are Vercel Serverless Functions. For a full local serverless test, use the Vercel CLI or deploy a preview to Vercel with the required environment variables.
+Upload the `dist` folder (Vercel, Netlify, or your current host).
 
-## Build
-
-```bash
-npm run build
-```
-
-## Services page
-
-A bilingual Services page is available at `/services` and uses the existing portfolio visual system. It includes:
-- Creative service cards
-- Video editing packages in SAR
-- Arabic/English language support
-- Contact CTAs that return to the homepage contact section
-
-`vercel.json` includes a rewrite so `/services` works when opened directly on Vercel.
+## Edit text
+All copy (EN + AR), projects and links are in `src/content.js`.
+The 3D scene is in `src/Scene.jsx`, styles in `src/styles.css`.

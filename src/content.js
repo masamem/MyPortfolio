@@ -1,0 +1,146 @@
+export const EMAIL = 'mugahedalmaari@gmail.com';
+export const BEHANCE = 'https://www.behance.net/mugahedalmaari';
+export const LINKEDIN = 'https://www.linkedin.com/in/mugahedalmaari';
+export const INSTAGRAM = 'https://instagram.com/mugahedalmaari';
+export const RESUME = '/Mugahed_AlMaari_Resume.pdf';
+
+export const content = {
+  en: {
+    dir: 'ltr',
+    nav: { work: 'Work', services: 'Services', about: 'About', contact: 'Contact', lang: 'عربي', cta: 'Start a project' },
+    hero: {
+      status: 'Available for freelance · Riyadh',
+      title: ['I design brands', 'and make them', 'move.'],
+      sub: 'I’m Mugahed Al-Maari, a multimedia designer in Riyadh. For over six years I’ve built brand identities, motion graphics, product videos and social campaigns, from the first brief to the final export.',
+      cta: 'Start a project',
+      secondary: 'See selected work',
+      proofLabel: 'Recent work for',
+      proof: ['Rebune', 'Riyadh Bus', 'Hamdan University', 'Coponya'],
+      scroll: 'Scroll',
+    },
+    marquee: ['Brand identity', 'Motion graphics', 'Product video', '3D', 'AI visuals', 'Social campaigns', 'Web & UI'],
+    work: {
+      eyebrow: '01 / Selected work',
+      title: 'Work that moves people to act.',
+      view: 'View on Behance',
+      items: [
+        { client: 'Rebune', title: 'Product films, 3D & AI', tags: ['Product video', '3D', 'AI'], year: '2024', hue: 72 },
+        { client: 'Riyadh Bus', title: 'Motion graphics explainers', tags: ['Motion', 'Explainer'], year: '2024', hue: 190 },
+        { client: 'Hamdan University', title: 'Promo & motion campaign', tags: ['Motion', 'Promo'], year: '2024', hue: 265 },
+        { client: 'Coponya', title: 'Brand & social launch', tags: ['Brand', 'Social'], year: '2025', hue: 25 },
+        { client: 'library.rebune.com', title: 'Media library web UI', tags: ['Web', 'UI'], year: '2025', hue: 150 },
+        { client: 'Social archive', title: '294 social designs', tags: ['Social', 'Arabic & English'], year: '2020–26', hue: 330 },
+      ],
+    },
+    services: {
+      eyebrow: '02 / Services',
+      title: 'What I can make for you',
+      items: [
+        { name: 'Brand identity', text: 'A logo and visual system your team can apply to packaging, social posts and print without guessing.' },
+        { name: 'Motion graphics', text: 'Explainers and promos that land the message before people scroll past.' },
+        { name: 'Product video, 3D & AI', text: 'Product films and 3D models that show how a product looks and works before anyone holds it.' },
+        { name: 'Social campaigns', text: 'Offer and launch posts in Arabic and English, designed as a set so the feed stays consistent.' },
+        { name: 'Web & UI', text: 'Interfaces for desktop and phone, with search, filters and media previews that stay fast.' },
+      ],
+    },
+    process: {
+      eyebrow: '03 / Process',
+      title: 'From brief to final files in three steps',
+      steps: [
+        { name: 'Send the brief', text: 'Tell me what you need, who it’s for and when it’s due. A few lines is enough to start.' },
+        { name: 'Agree the concept', text: 'I come back with a direction and the list of deliverables, so we both know what’s being made.' },
+        { name: 'Design & deliver', text: 'I design, animate and edit, then hand over the final files in every size you need.' },
+      ],
+    },
+    about: {
+      eyebrow: '04 / About',
+      title: 'Six years of design and motion.',
+      p1: 'I combine visual identity, motion graphics, video editing, 3D and AI tools to turn ideas into clear visual stories.',
+      p2: 'My work spans freelance projects, in-house brand and product work, campaign content and media production. BSc (Hons) Multimedia Technology, Asia Pacific University, Kuala Lumpur.',
+      stats: [['6+', 'Years creating'], ['120+', 'Projects delivered'], ['2', 'Languages, AR & EN']],
+      toolkit: 'Toolkit',
+      tools: ['Photoshop', 'Illustrator', 'After Effects', 'Premiere Pro', 'Figma', 'Blender', 'AI tools'],
+      resume: 'Download résumé',
+    },
+    contact: {
+      eyebrow: '05 / Contact',
+      title: ['Let’s make', 'something move.'],
+      text: 'Send a short brief and I’ll reply from my own inbox. No agency, no account manager.',
+      name: 'Your name', email: 'Your email', message: 'Goal, deadline and any links',
+      types: ['Brand identity', 'Motion graphics', 'Product video', 'Social campaign', 'Web or UI', 'Something else'],
+      submit: 'Send project brief',
+      copy: 'Copy email', copied: 'Copied!',
+      based: 'Riyadh, Saudi Arabia',
+    },
+    footer: '© 2026 Mugahed Al-Maari · MUVFX',
+  },
+  ar: {
+    dir: 'rtl',
+    nav: { work: 'الأعمال', services: 'الخدمات', about: 'عني', contact: 'تواصل', lang: 'EN', cta: 'ابدأ مشروعاً' },
+    hero: {
+      status: 'متاح للعمل الحر · الرياض',
+      title: ['أصمم العلامات', 'التجارية وأجعلها', 'تتحرك.'],
+      sub: 'أنا مجاهد المعاري، مصمم وسائط متعددة في الرياض. منذ أكثر من ست سنوات أصمم الهويات البصرية والموشن جرافيك وفيديوهات المنتجات والحملات الاجتماعية، من الفكرة الأولى حتى التسليم النهائي.',
+      cta: 'ابدأ مشروعاً',
+      secondary: 'شاهد الأعمال المختارة',
+      proofLabel: 'أعمال حديثة لـ',
+      proof: ['ريبون', 'حافلات الرياض', 'جامعة حمدان', 'كوبونيا'],
+      scroll: 'مرّر',
+    },
+    marquee: ['الهوية البصرية', 'موشن جرافيك', 'فيديو المنتجات', 'ثلاثي الأبعاد', 'الذكاء الاصطناعي', 'حملات السوشيال', 'الويب والواجهات'],
+    work: {
+      eyebrow: '٠١ / أعمال مختارة',
+      title: 'أعمال تحرّك الناس للفعل.',
+      view: 'شاهد على بيهانس',
+      items: [
+        { client: 'ريبون', title: 'أفلام منتجات، 3D وذكاء اصطناعي', tags: ['فيديو منتجات', '3D', 'AI'], year: '٢٠٢٤', hue: 72 },
+        { client: 'حافلات الرياض', title: 'فيديوهات موشن توضيحية', tags: ['موشن', 'توضيحي'], year: '٢٠٢٤', hue: 190 },
+        { client: 'جامعة حمدان', title: 'حملة ترويجية وموشن', tags: ['موشن', 'ترويج'], year: '٢٠٢٤', hue: 265 },
+        { client: 'كوبونيا', title: 'هوية وإطلاق على السوشيال', tags: ['هوية', 'سوشيال'], year: '٢٠٢٥', hue: 25 },
+        { client: 'library.rebune.com', title: 'واجهة مكتبة وسائط على الويب', tags: ['ويب', 'واجهات'], year: '٢٠٢٥', hue: 150 },
+        { client: 'أرشيف السوشيال', title: '٢٩٤ تصميماً للسوشيال ميديا', tags: ['سوشيال', 'عربي وإنجليزي'], year: '٢٠٢٠–٢٦', hue: 330 },
+      ],
+    },
+    services: {
+      eyebrow: '٠٢ / الخدمات',
+      title: 'ماذا أصنع لك',
+      items: [
+        { name: 'الهوية البصرية', text: 'شعار ونظام بصري يطبقه فريقك على التغليف والسوشيال والمطبوعات بدون تخمين.' },
+        { name: 'موشن جرافيك', text: 'فيديوهات توضيحية وترويجية توصل الرسالة قبل أن يمرّر الناس.' },
+        { name: 'فيديو المنتجات، 3D والذكاء الاصطناعي', text: 'أفلام ونماذج ثلاثية الأبعاد تُظهر شكل المنتج وطريقة عمله قبل أن يلمسه أحد.' },
+        { name: 'حملات السوشيال', text: 'منشورات عروض وإطلاق بالعربي والإنجليزي، مصممة كمجموعة واحدة متناسقة.' },
+        { name: 'الويب والواجهات', text: 'واجهات للكمبيوتر والجوال مع بحث وفلاتر ومعاينات سريعة.' },
+      ],
+    },
+    process: {
+      eyebrow: '٠٣ / طريقة العمل',
+      title: 'من الفكرة إلى الملفات النهائية في ثلاث خطوات',
+      steps: [
+        { name: 'أرسل الفكرة', text: 'أخبرني ماذا تحتاج، ولمن، ومتى الموعد. بضعة أسطر تكفي للبدء.' },
+        { name: 'نتفق على المفهوم', text: 'أعود إليك باتجاه واضح وقائمة المخرجات، لنعرف معاً ما الذي سيُصنع.' },
+        { name: 'التصميم والتسليم', text: 'أصمم وأحرّك وأمنتج، ثم أسلّم الملفات النهائية بكل المقاسات التي تحتاجها.' },
+      ],
+    },
+    about: {
+      eyebrow: '٠٤ / عني',
+      title: 'ست سنوات من التصميم والحركة.',
+      p1: 'أجمع بين الهوية البصرية والموشن جرافيك والمونتاج والـ 3D وأدوات الذكاء الاصطناعي لأحوّل الأفكار إلى قصص بصرية واضحة.',
+      p2: 'أعمالي تشمل مشاريع حرة، وعمل داخلي على العلامات والمنتجات، ومحتوى حملات وإنتاج إعلامي. بكالوريوس تقنية الوسائط المتعددة، جامعة آسيا باسيفيك، كوالالمبور.',
+      stats: [['+٦', 'سنوات إبداع'], ['+١٢٠', 'مشروع منجز'], ['٢', 'لغتان، عربي وإنجليزي']],
+      toolkit: 'الأدوات',
+      tools: ['Photoshop', 'Illustrator', 'After Effects', 'Premiere Pro', 'Figma', 'Blender', 'AI tools'],
+      resume: 'تحميل السيرة الذاتية',
+    },
+    contact: {
+      eyebrow: '٠٥ / تواصل',
+      title: ['لنصنع شيئاً', 'يتحرك.'],
+      text: 'أرسل فكرة مختصرة وسأرد عليك من بريدي مباشرة. بدون وكالة ولا وسيط.',
+      name: 'اسمك', email: 'بريدك الإلكتروني', message: 'الهدف، الموعد، وأي روابط',
+      types: ['هوية بصرية', 'موشن جرافيك', 'فيديو منتج', 'حملة سوشيال', 'ويب أو واجهات', 'شيء آخر'],
+      submit: 'أرسل تفاصيل المشروع',
+      copy: 'نسخ البريد', copied: 'تم النسخ!',
+      based: 'الرياض، المملكة العربية السعودية',
+    },
+    footer: '© ٢٠٢٦ مجاهد المعاري · MUVFX',
+  },
+};
