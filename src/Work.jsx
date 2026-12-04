@@ -23,11 +23,22 @@ const BLURBS = {
 };
 
 const UI = {
-  en: { all: 'All', files: (n) => `${n} ${n === 1 ? 'file' : 'files'}`, open: 'Open project', close: 'Close', more: 'Load more', loading: 'Loading projects from Drive…', error: 'Projects didn’t load. See the full archive on Behance.', retry: 'Try again', pdf: 'Open PDF', drag: 'Drag to rotate', behance: 'More on Behance ↗' },
-  ar: { all: 'الكل', files: (n) => `${n} ملف`, open: 'افتح المشروع', close: 'إغلاق', more: 'عرض المزيد', loading: 'جارٍ تحميل المشاريع من Drive…', error: 'لم تُحمَّل المشاريع. شاهد الأرشيف الكامل على بيهانس.', retry: 'حاول مجدداً', pdf: 'افتح ملف PDF', drag: 'اسحب للتدوير', behance: 'المزيد على بيهانس ↗' },
+  en: { all: 'All', files: (n) => `${n} ${n === 1 ? 'file' : 'files'}`, open: 'Open project', close: 'Close', more: 'Load more', loading: 'Loading projects from Drive…', error: 'Projects didn’t load. See the full archive on Behance.', retry: 'Try again', pdf: 'Open PDF', drag: 'Drag to rotate', behance: 'More on Behance ↗', live: 'Visit live site' },
+  ar: { all: 'الكل', files: (n) => `${n} ملف`, open: 'افتح المشروع', close: 'إغلاق', more: 'عرض المزيد', loading: 'جارٍ تحميل المشاريع من Drive…', error: 'لم تُحمَّل المشاريع. شاهد الأرشيف الكامل على بيهانس.', retry: 'حاول مجدداً', pdf: 'افتح ملف PDF', drag: 'اسحب للتدوير', behance: 'المزيد على بيهانس ↗', live: 'زيارة الموقع' },
 };
 
 const PAGE = 24;
+
+// Live links per project. A URL written in the Drive folder's Description also works.
+const LINKS = {
+  'rebune media library': 'https://library.rebune.com/',
+};
+const URL_RE = /https?:\/\/[^\s)]+/;
+
+function liveLink(p) {
+  const fromDesc = (p.description?.en || '').match(URL_RE) || (p.description?.ar || '').match(URL_RE);
+  return fromDesc ? fromDesc[0] : LINKS[p.name.trim().toLowerCase()] || '';
+}
 const HUES = [72, 190, 265, 25, 150, 330, 45, 210];
 
 function label(name, lang) {
@@ -36,7 +47,7 @@ function label(name, lang) {
 }
 
 function blurb(p, lang) {
-  const own = p.description?.[lang] || p.description?.en;
+  const own = (p.description?.[lang] || p.description?.en || '').replace(URL_RE, '').trim();
   if (own) return own;
   const b = BLURBS[p.category.trim().toLowerCase()];
   return b ? b[lang] : '';
@@ -122,6 +133,11 @@ function ProjectModal({ project, lang, ui, onClose }) {
             </p>
             <h3>{project.name}</h3>
             {blurb(project, lang) && <p className="muted">{blurb(project, lang)}</p>}
+            {liveLink(project) && (
+              <a className="btn btn-small live-btn" href={liveLink(project)} target="_blank" rel="noreferrer">
+                {ui.live} ↗
+              </a>
+            )}
           </div>
           <button className="modal-close" onClick={onClose} aria-label={ui.close}>✕</button>
         </header>
@@ -213,8 +229,8 @@ export default function Work({ lang, t }) {
           </div>
           <div className="work-grid">
             {projects.map((p, i) => (
+              <div key={p.id} className={`work-cell ${i === 0 && filter === 'all' ? 'wide' : ''}`}>
               <button
-                key={p.id}
                 className={`work-card ${i === 0 && filter === 'all' ? 'wide' : ''}`}
                 style={{ '--h': HUES[i % HUES.length] }}
                 onMouseMove={tilt}
@@ -240,6 +256,12 @@ export default function Work({ lang, t }) {
                 </div>
                 <span className="work-view mono">{ui.open} ↗</span>
               </button>
+              {liveLink(p) && (
+                <a className="live-link mono" href={liveLink(p)} target="_blank" rel="noreferrer">
+                  {ui.live} ↗
+                </a>
+              )}
+              </div>
             ))}
           </div>
           <p className="work-foot"><a href={BEHANCE} target="_blank" rel="noreferrer" className="mono muted">{ui.behance}</a></p>
