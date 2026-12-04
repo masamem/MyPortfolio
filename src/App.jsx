@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import Work from './Work.jsx';
 import { content, EMAIL, BEHANCE, LINKEDIN, INSTAGRAM, RESUME } from './content.js';
 
 const Scene = lazy(() => import('./Scene.jsx'));
@@ -14,19 +15,6 @@ function useReveal(deps) {
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, deps);
-}
-
-function tilt(e) {
-  const el = e.currentTarget;
-  const r = el.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width - 0.5;
-  const y = (e.clientY - r.top) / r.height - 0.5;
-  el.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(0)`;
-  el.style.setProperty('--mx', `${(x + 0.5) * 100}%`);
-  el.style.setProperty('--my', `${(y + 0.5) * 100}%`);
-}
-function untilt(e) {
-  e.currentTarget.style.transform = '';
 }
 
 function initialLang() {
@@ -122,41 +110,7 @@ export default function App() {
           </div>
         </div>
 
-        <section id="work" className="section">
-          <div className="section-head reveal">
-            <p className="eyebrow mono">{t.work.eyebrow}</p>
-            <h2>{t.work.title}</h2>
-          </div>
-          <div className="work-grid">
-            {t.work.items.map((w, i) => (
-              <a
-                key={w.client}
-                href={BEHANCE}
-                target="_blank"
-                rel="noreferrer"
-                className={`work-card reveal ${i === 0 ? 'wide' : ''}`}
-                style={{ '--h': w.hue }}
-                onMouseMove={tilt}
-                onMouseLeave={untilt}
-              >
-                <div className="work-visual">
-                  <div className="orb" />
-                  <div className="grid-lines" />
-                  <span className="work-index mono">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="work-client-big">{w.client}</span>
-                </div>
-                <div className="work-meta">
-                  <div>
-                    <h3>{w.title}</h3>
-                    <div className="tags">{w.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                  </div>
-                  <span className="mono year">{w.year}</span>
-                </div>
-                <span className="work-view mono">{t.work.view} ↗</span>
-              </a>
-            ))}
-          </div>
-        </section>
+        <Work lang={lang} t={t} />
 
         <section id="services" className="section">
           <div className="section-head reveal">
