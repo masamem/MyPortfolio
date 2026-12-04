@@ -1,7 +1,8 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Float, MeshDistortMaterial, Environment, Lightformer, Edges } from '@react-three/drei';
 import * as THREE from 'three';
+import { loadPortfolio, pickShowcase, thumbUrl } from './portfolioData.js';
 
 const LIME = '#ccf52b';
 
@@ -59,32 +60,109 @@ function Core() {
   );
 }
 
-// Film-frame cards orbiting the core: motion, video, VFX.
+// Glass panels orbiting the core, each carrying a selected design from Drive.
+const PANEL_W = 1.5;
+const PANEL_H = 0.94;
+
+function useShowcaseTextures() {
+  const [textures, setTextures] = useState([]);
+  useEffect(() => {
+    let alive = true;
+    const loader = new THREE.TextureLoader();
+    loadPortfolio()
+      .then((d) => pickShowcase(d, 7))
+      .then((picks) =>
+        Promise.all(
+          picks.map(
+            (p) =>
+              new Promise((resolve) =>
+                loader.load(thumbUrl(p.url, 720), (tex) => {
+                  tex.colorSpace = THREE.SRGBColorSpace;
+                  tex.anisotropy = 4;
+                  // Cover-fit the design inside the panel.
+                  const img = tex.image;
+                  const imgAspect = img.width / img.height;
+                  const panelAspect = PANEL_W / PANEL_H;
+                  if (imgAspect > panelAspect) {
+                    tex.repeat.set(panelAspect / imgAspect, 1);
+                    tex.offset.set((1 - tex.repeat.x) / 2, 0);
+                  } else {
+                    tex.repeat.set(1, imgAspect / panelAspect);
+                    tex.offset.set(0, (1 - tex.repeat.y) / 2);
+                  }
+                  resolve(tex);
+                }, undefined, () => resolve(null))
+              )
+          )
+        )
+      )
+      .then((list) => alive && setTextures(list.filter(Boolean)))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return textures;
+}
+
+function GlassPanel({ texture, accent }) {
+  const img = useRef();
+  return (
+    <group>
+      {/* the design, floating inside the glass */}
+      {texture && (
+        <mesh ref={img} renderOrder={1}>
+          <planeGeometry args={[PANEL_W * 0.94, PANEL_H * 0.92]} />
+          <meshBasicMaterial map={texture} transparent opacity={0.9} side={THREE.FrontSide} toneMapped={false} depthWrite={false} />
+        </mesh>
+      )}
+      {/* glass slab: glossy, see-through, catches the studio lights */}
+      <mesh renderOrder={2}>
+        <boxGeometry args={[PANEL_W, PANEL_H, 0.08]} />
+        <meshPhysicalMaterial
+          color="#dfe6ee"
+          roughness={0.04}
+          metalness={0.1}
+          clearcoat={1}
+          clearcoatRoughness={0.02}
+          reflectivity={0.9}
+          transparent
+          opacity={texture ? 0.16 : 0.32}
+          depthWrite={false}
+          envMapIntensity={2.2}
+        />
+        <Edges color={accent ? LIME : '#8a8f96'} />
+      </mesh>
+    </group>
+  );
+}
+
 function Frames() {
   const ref = useRef();
+  const textures = useShowcaseTextures();
   const frames = useMemo(
     () =>
       Array.from({ length: 7 }, (_, i) => {
         const a = (i / 7) * Math.PI * 2;
-        return { a, y: Math.sin(i * 1.7) * 0.9, r: 3.2 + (i % 2) * 0.35, s: 0.75 + (i % 3) * 0.12 };
+        return { a, y: Math.sin(i * 1.7) * 0.9, r: 3.0 + (i % 2) * 0.3, s: 0.68 + (i % 3) * 0.1 };
       }),
     []
   );
   useFrame((state) => {
     const t = state.clock.elapsedTime;
-    ref.current.rotation.y = t * 0.12 + scrollProgress() * Math.PI;
+    ref.current.rotation.y = t * 0.1 + scrollProgress() * Math.PI;
     ref.current.children.forEach((m, i) => {
       m.position.y = frames[i].y + Math.sin(t * 0.8 + i) * 0.15;
+      // keep each panel facing outward with a gentle sway
+      m.rotation.z = Math.sin(t * 0.6 + i) * 0.05;
     });
   });
   return (
     <group ref={ref} rotation={[0.25, 0, -0.12]}>
       {frames.map((f, i) => (
-        <mesh key={i} position={[Math.cos(f.a) * f.r, f.y, Math.sin(f.a) * f.r]} rotation={[0, -f.a + Math.PI / 2, 0]} scale={f.s}>
-          <boxGeometry args={[1.12, 0.64, 0.02]} />
-          <meshStandardMaterial color="#0b0c0f" metalness={0.6} roughness={0.25} transparent opacity={0.85} />
-          <Edges color={i % 3 === 0 ? LIME : '#5c6066'} />
-        </mesh>
+        <group key={i} position={[Math.cos(f.a) * f.r, f.y, Math.sin(f.a) * f.r]} rotation={[0, -f.a + Math.PI / 2, 0]} scale={f.s}>
+          <GlassPanel texture={textures[i % Math.max(textures.length, 1)] || null} accent={i % 3 === 0} />
+        </group>
       ))}
     </group>
   );

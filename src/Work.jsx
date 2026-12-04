@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { BEHANCE } from './content.js';
+import { loadPortfolio } from './portfolioData.js';
 
 const ModelViewer = lazy(() => import('./ModelViewer.jsx'));
 
@@ -167,16 +168,14 @@ export default function Work({ lang, t }) {
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    const ctrl = new AbortController();
+    let alive = true;
     setError(false);
-    fetch('/api/portfolio', { signal: ctrl.signal, headers: { Accept: 'application/json' } })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d) => {
-        if (!Array.isArray(d.projects)) throw new Error('bad payload');
-        setData(d);
-      })
-      .catch((e) => e.name !== 'AbortError' && setError(true));
-    return () => ctrl.abort();
+    loadPortfolio()
+      .then((d) => alive && setData(d))
+      .catch(() => alive && setError(true));
+    return () => {
+      alive = false;
+    };
   }, [attempt]);
 
   const categories = useMemo(() => {

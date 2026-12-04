@@ -66,6 +66,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(403).json({ error: "file_not_in_portfolio" });
     }
 
+    // ?w=640 returns a resized image from Drive's thumbnail service (used by the 3D scene).
+    const width = Math.min(Math.max(Number(req.query.w) || 0, 0), 1600);
+    if (width > 0) {
+      const thumbMeta = await drive.files.get({ fileId, fields: "thumbnailLink", supportsAllDrives: true });
+      const link = thumbMeta.data.thumbnailLink;
+      if (link) {
+        const sized = link.replace(/=s\d+(-[a-z]+)?$/, `=s${width}`);
+        const thumb = await auth.request<ArrayBuffer>({ url: sized, responseType: "arraybuffer" });
+        const type = responseHeader(thumb.headers, "content-type") || "image/jpeg";
+        res.setHeader("Content-Type", type);
+        res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=604800");
+        return res.status(200).send(Buffer.from(thumb.data as ArrayBuffer));
+      }
+    }
+
     const meta = await drive.files.get({
       fileId,
       fields: "name,mimeType,size,modifiedTime",
