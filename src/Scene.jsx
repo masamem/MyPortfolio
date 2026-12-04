@@ -61,8 +61,8 @@ function Core() {
 }
 
 // Glass panels orbiting the core, each carrying a selected design from Drive.
-const PANEL_W = 1.5;
-const PANEL_H = 0.94;
+const PANEL_W = 1.2;
+const PANEL_H = 1.2;
 
 function useShowcaseTextures() {
   const [textures, setTextures] = useState([]);
