@@ -25,10 +25,50 @@ function initialLang() {
   }
 }
 
+function ResumeModal({ t, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [onClose]);
+
+  return (
+    <div className="modal" role="dialog" aria-modal="true" aria-label={t.resumeTitle} onClick={onClose}>
+      <div className="modal-panel resume-panel" onClick={(e) => e.stopPropagation()}>
+        <header className="resume-head">
+          <h3>{t.resumeTitle}</h3>
+          <div className="resume-actions">
+            <a href={RESUME} className="btn btn-small" download>{t.download} ↓</a>
+            <a href={RESUME} className="btn btn-small btn-ghost" target="_blank" rel="noreferrer">{t.openTab} ↗</a>
+            <button className="modal-close" onClick={onClose} aria-label={t.close}>✕</button>
+          </div>
+        </header>
+        <iframe className="resume-frame" src={`${RESUME}#view=FitH`} title={t.resumeTitle} />
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [lang, setLang] = useState(initialLang);
   const [copied, setCopied] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const t = content[lang];
+
+  // Phones can't show a PDF inside the page reliably, so they get the
+  // browser's own viewer in a new tab. Larger screens get the in-page viewer.
+  const openResume = (e) => {
+    e.preventDefault();
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      window.open(RESUME, '_blank', 'noopener');
+    } else {
+      setResumeOpen(true);
+    }
+  };
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -65,7 +105,7 @@ export default function App() {
 
       <header className="nav">
         <a href="#top" className="logo" aria-label="MUVFX">
-          <span className="logo-mark">M</span>
+          <img className="logo-mark" src="/logo-mark.png" alt="" width="30" height="30" />
           <span>MUVFX</span>
         </a>
         <nav className="nav-links">
@@ -150,7 +190,7 @@ export default function App() {
             <h2>{t.about.title}</h2>
             <p>{t.about.p1}</p>
             <p className="muted">{t.about.p2}</p>
-            <a href={RESUME} className="btn btn-ghost" download>{t.about.resume} ↓</a>
+            <a href={RESUME} className="btn btn-ghost" onClick={openResume}>{t.about.resume} ↗</a>
           </div>
           <div className="about-side reveal">
             <div className="stats">
@@ -200,9 +240,10 @@ export default function App() {
           </form>
         </section>
       </main>
+      {resumeOpen && <ResumeModal t={t.about} onClose={() => setResumeOpen(false)} />}
 
       <footer className="footer">
-        <span className="logo"><span className="logo-mark">M</span>MUVFX</span>
+        <span className="logo"><img className="logo-mark" src="/logo-mark.png" alt="" width="30" height="30" />MUVFX</span>
         <span className="mono muted">{t.footer}</span>
         <a href="#top" className="mono">↑ Top</a>
       </footer>
