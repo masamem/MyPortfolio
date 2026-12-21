@@ -148,6 +148,11 @@ button.work-card { font: inherit; color: inherit; text-align: start; cursor: poi
 .modal-head .muted { max-width: 640px; line-height: 1.6; }
 .modal-close { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,0.04); cursor: pointer; font-size: 1rem; }
 .modal-close:hover { border-color: var(--lime); color: var(--lime); }
+.resume-panel { display: flex; flex-direction: column; gap: 16px; height: 92vh; padding: clamp(16px, 2vw, 24px); }
+.resume-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.resume-head h3 { font-size: 1.4rem; }
+.resume-actions { display: flex; align-items: center; gap: 10px; }
+.resume-frame { flex: 1; width: 100%; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
 .gallery { columns: 3 280px; column-gap: 14px; }
 .gallery-item { break-inside: avoid; margin-bottom: 14px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #111318; }
 .gallery-item img, .gallery-item video { display: block; width: 100%; height: auto; }
