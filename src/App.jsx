@@ -105,7 +105,7 @@ export default function App() {
 
       <header className="nav">
         <a href="#top" className="logo" aria-label="MUVFX">
-          <span className="logo-mark">M</span>
+          <img className="logo-mark" src="/logo-mark.png" alt="" width="30" height="30" />
           <span>MUVFX</span>
         </a>
         <nav className="nav-links">
@@ -243,7 +243,7 @@ export default function App() {
       {resumeOpen && <ResumeModal t={t.about} onClose={() => setResumeOpen(false)} />}
 
       <footer className="footer">
-        <span className="logo"><span className="logo-mark">M</span>MUVFX</span>
+        <span className="logo"><img className="logo-mark" src="/logo-mark.png" alt="" width="30" height="30" />MUVFX</span>
         <span className="mono muted">{t.footer}</span>
         <a href="#top" className="mono">↑ Top</a>
       </footer>
